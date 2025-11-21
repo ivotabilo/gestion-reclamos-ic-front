@@ -1,0 +1,108 @@
+<div class="p-6 space-y-6">
+
+  <h1 class="text-2xl font-semibold">Listado de Reclamos</h1>
+
+  <!-- FILTROS -->
+  <div class="flex flex-wrap gap-4 items-end bg-white p-4 rounded-xl shadow">
+
+    <!-- Buscador -->
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">Buscar</label>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+        placeholder="Buscar por asunto o agente..."
+        class="px-3 py-2 border rounded-lg w-64"
+      />
+    </div>
+
+    <!-- Filtro Estado -->
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">Estado</label>
+      <select
+        [(ngModel)]="filterStatus"
+        (change)="applyFilters()"
+        class="px-3 py-2 border rounded-lg"
+      >
+        <option value="all">Todos</option>
+        <option value="open">Abierto</option>
+        <option value="taken">Tomado</option>
+        <option value="closed">Cerrado</option>
+        <option value="expired">Vencido</option>
+      </select>
+    </div>
+
+    <!-- Filtro Agente -->
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">Agente</label>
+      <select
+        [(ngModel)]="filterAgent"
+        (change)="applyFilters()"
+        class="px-3 py-2 border rounded-lg"
+      >
+        <option value="all">Todos</option>
+        <option value="none">Sin asignar</option>
+        @for (a of agents; track a) {
+            <option [value]="a">{{ a }}</option>
+        }
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="overflow-x-auto rounded-xl shadow">
+    <table class="min-w-full bg-white border border-gray-200">
+      <thead class="bg-gray-100 border-b">
+        <tr>
+          <th class="px-4 py-3 text-left">ID</th>
+          <th class="px-4 py-3 text-left">Asunto</th>
+          <th class="px-4 py-3 text-left">Fecha</th>
+          <th class="px-4 py-3 text-left">Agente</th>
+          <th class="px-4 py-3 text-left">Estado</th>
+          <th class="px-4 py-3 text-left"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let claim of filteredClaims" class="border-b hover:bg-gray-50">
+          <td class="px-4 py-3">{{ claim.id }}</td>
+          <td class="px-4 py-3">{{ claim.subject }}</td>
+          <td class="px-4 py-3">{{ claim.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="px-4 py-3">
+            <span *ngIf="claim.agent; else noAgent">{{ claim.agent }}</span>
+            <ng-template #noAgent><span class="text-gray-400 italic">Sin asignar</span></ng-template>
+          </td>
+
+          <td class="px-4 py-3">
+            <span class="px-3 py-1 rounded-full border text-sm font-medium" [class]="getStatusStyle(claim.status)">
+              {{ claim.status }}
+            </span>
+          </td>
+
+          <td class="px-4 py-3 text-right">
+            <button (click)="goToDetail(claim.id)" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              Ver detalle
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINACION -->
+  <div class="flex justify-center items-center gap-3 mt-4">
+    <button class="px-3 py-1 border rounded-lg hover:bg-gray-100" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+      Anterior
+    </button>
+
+    <span class="font-medium text-gray-600">Página {{ currentPage }} de {{ totalPages }}</span>
+
+    <button class="px-3 py-1 border rounded-lg hover:bg-gray-100" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+      Siguiente
+    </button>
+  </div>
+
+</div>

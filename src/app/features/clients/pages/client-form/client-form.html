@@ -1,0 +1,45 @@
+<div class="max-w-lg mx-auto bg-white rounded-xl shadow p-6 mt-6">
+  <h2 class="text-2xl font-semibold mb-4 text-primary">Nuevo Cliente</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Nombre</label>
+      <input type="text"
+        formControlName="name"
+        class="w-full border rounded p-2 focus:ring focus:ring-primary outline-none">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Contacto</label>
+      <input type="text"
+        formControlName="contact"
+        class="w-full border rounded p-2">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Email</label>
+      <input type="email"
+        formControlName="email"
+        class="w-full border rounded p-2">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Teléfono</label>
+      <input type="text"
+        formControlName="phone"
+        class="w-full border rounded p-2">
+    </div>
+
+    <div class="flex items-center gap-2">
+      <input type="checkbox" formControlName="active">
+      <span>Cliente activo</span>
+    </div>
+
+    <button
+      type="submit"
+      class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition">
+      Guardar
+    </button>
+  </form>
+</div>

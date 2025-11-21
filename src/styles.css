@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* ===== Color theme ===== */
+:root {
+  --color-bg: #f5f7fa;
+  --color-card: #ffffff;
+  --color-primary: #2563eb; /* azul clásico */
+  --color-primary-hover: #1d4ed8;
+  --color-text: #111827;
+  --color-border: #e5e7eb;
+}
+
+/* ===== Global layout ===== */
+body {
+  @apply bg-[var(--color-bg)] text-[var(--color-text)] font-sans;
+}
+
+h1, h2, h3 {
+  @apply font-semibold text-gray-800;
+}
+
+button {
+  @apply transition-all duration-150;
+}
