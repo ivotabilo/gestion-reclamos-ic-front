@@ -3,6 +3,17 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Client } from '../../../shared/models/client';
 
+
+export interface createClientDto {
+  nombre:string;
+}
+
+export interface updateClientDto{
+  nombre:string;
+}
+
+
+
 @Injectable({
   providedIn: 'root',
 })

@@ -1,0 +1,120 @@
+<div class="p-6 space-y-6">
+
+  <!-- ====== CABECERA DEL CLIENTE ====== -->
+  <div class="bg-white shadow rounded-xl p-5 border">
+    <h2 class="text-xl font-semibold mb-4">Información del cliente</h2>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <span class="font-medium">ID:</span>
+        <p>{{ client().id }}</p>
+      </div>
+
+      <div>
+        <span class="font-medium">Nombre:</span>
+        <p>{{ client().name }}</p>
+      </div>
+
+      <div>
+        <span class="font-medium">Email de contacto:</span>
+        <p>{{ client().contactEmail }}</p>
+      </div>
+
+      <div>
+        <span class="font-medium">Teléfono:</span>
+        <p>{{ client().phone }}</p>
+      </div>
+
+      <div>
+        <span class="font-medium">Estado actual:</span>
+        <p class="font-semibold">{{ client().active ? 'Activo' : 'Inactivo' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CONTENEDOR CON TABS ====== -->
+  <div class="bg-white rounded-xl shadow border">
+
+    <!-- Tabs -->
+    <div class="flex border-b">
+      <button
+        class="px-4 py-2"
+        [class.border-b-2]="activeTab() === 'detalle'"
+        [class.border-blue-600]="activeTab() === 'detalle'"
+        (click)="activeTab.set('detalle')"
+      >
+        Detalle del cliente
+      </button>
+
+      <button
+        class="px-4 py-2"
+        [class.border-b-2]="activeTab() === 'notas'"
+        [class.border-blue-600]="activeTab() === 'notas'"
+        (click)="activeTab.set('notas')"
+      >
+        Nota interna
+      </button>
+    </div>
+
+    <!-- Contenido del TAB -->
+    <div class="p-4">
+      @if (activeTab() === 'detalle') {
+        <div class="space-y-4">
+          <!-- Aquí puedes mostrar más detalles editables o read-only; ajusta según necesites -->
+          <div>
+            <label class="font-medium">Nombre:</label>
+            <input [(ngModel)]="client().name" class="w-full border p-3 rounded-lg" />
+          </div>
+          <div>
+            <label class="font-medium">Email:</label>
+            <input [(ngModel)]="client().contactEmail" class="w-full border p-3 rounded-lg" />
+          </div>
+          <div>
+            <label class="font-medium">Teléfono:</label>
+            <input [(ngModel)]="client().phone" class="w-full border p-3 rounded-lg" />
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'notas') {
+        <textarea
+          [(ngModel)]="internalNote"
+          class="w-full h-40 border p-3 rounded-lg"
+          placeholder="Escribe una nota interna..."
+        ></textarea>
+      }
+    </div>
+  </div>
+
+  <!-- ====== CAMBIO DE ESTADO ====== -->
+  <div class="bg-white shadow rounded-xl p-5 border">
+    <label class="font-medium">Cambiar estado del cliente</label>
+
+    <select
+      [(ngModel)]="selectedActive"
+      class="mt-2 px-3 py-2 border rounded-lg"
+    >
+      @for (s of clientStatuses; track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- ====== ACCIONES ====== -->
+  <div class="flex justify-end gap-4 mt-4">
+    <button
+      (click)="cancel()"
+      class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300"
+    >
+      Cancelar
+    </button>
+
+    <button
+      (click)="save()"
+      class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+    >
+      Guardar cambios
+    </button>
+  </div>
+
+</div>

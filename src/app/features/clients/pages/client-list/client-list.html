@@ -1,1 +1,65 @@
-<p>client-list works!</p>
+<div class="p-6 space-y-6">
+
+  <h1 class="text-2xl font-semibold">Listado de Clientes</h1>
+
+  <!-- FILTROS -->
+  <div class="flex flex-wrap gap-4 items-end bg-white p-4 rounded-xl shadow">
+
+    <!-- Buscador -->
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">Buscar</label>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+        placeholder="Buscar por nombre..."
+        class="px-3 py-2 border rounded-lg w-64"
+      />
+    </div>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="overflow-x-auto rounded-xl shadow">
+    <table class="min-w-full bg-white border border-gray-200">
+      <thead class="bg-gray-100 border-b">
+        <tr>
+          <th class="px-4 py-3 text-left">ID</th>
+          <th class="px-4 py-3 text-left">Nombre</th>
+          <th class="px-4 py-3 text-left"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let client of filteredClients" class="border-b hover:bg-gray-50">
+          <td class="px-4 py-3">{{ client.id }}</td>
+          <td class="px-4 py-3">{{ client.name }}</td>
+          <td class="px-4 py-3 text-right">
+            <button (click)="goToDetail(+client.id)" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              Ver detalle
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINACION -->
+  <div class="flex justify-center items-center gap-3 mt-4">
+    <button class="px-3 py-1 border rounded-lg hover:bg-gray-100" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+      Anterior
+    </button>
+
+    <span class="font-medium text-gray-600">Página {{ currentPage }} de {{ totalPages }}</span>
+
+    <button class="px-3 py-1 border rounded-lg hover:bg-gray-100" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+      Siguiente
+    </button>
+
+    <button (click)="addNewClient()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+      Agregar nuevo cliente
+    </button>
+
+  </div>
+
+</div>
